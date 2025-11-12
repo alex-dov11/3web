@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Задание #2 по Web-интерфейсу</title>
+        <style>
+            /* Mobile First стили */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial, sans-serif;
+            }
+
+            body {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .header {
+                background: #2c3e50;
+                color: white;
+                padding: 15px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                width: 100%;
+            }
+
+            .logo {
+                height: 50px;
+                width: 50px;
+                background: #3498db;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                overflow: hidden;
+            }
+
+            .logo img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .header h1 {
+                font-size: 1.2rem;
+            }
+
+            .nav {
+                background: #34495e;
+                padding: 10px;
+                width: 100%;
+            }
+
+            .nav ul {
+                list-style: none;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .nav a {
+                color: white;
+                text-decoration: none;
+                transition: color 0.3s;
+                display: block;
+                padding: 8px 0;
+            }
+
+            .nav a:hover {
+                color: #3498db;
+            }
+
+            .container {
+                max-width: 100%;
+                margin: 0 auto;
+                padding: 15px;
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+            }
+
+            /* Меняем порядок элементов на мобильных устройствах */
+            #table-section {
+                order: 1;
+            }
+            
+            #list-section {
+                order: 2;
+            }
+            
+            #form-section {
+                order: 3;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 15px 0;
+                box-shadow: 0 0 5px rgba(0,0,0,0.1);
+                overflow-x: auto;
+                display: block;
+            }
+
+            th, td {
+                border: 1px solid #ddd;
+                padding: 8px 10px;
+                text-align: left;
+            }
+
+            th {
+                background-color: #3498db;
+                color: white;
+            }
+
+            tr:nth-child(even) {
+                background-color: #f8f9fa;
+            }
+
+            .footer {
+                background: #2c3e50;
+                color: white;
+                text-align: center;
+                padding: 15px;
+                margin-top: auto;
+                width: 100%;
+            }
+
+            /* Стили для формы */
+            form {
+                margin-top: 20px;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            input, select, textarea {
+                width: 100%;
+                padding: 8px;
+                margin-top: 5px;
+                margin-bottom: 15px;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+            }
+
+            input[type="radio"], input[type="checkbox"] {
+                width: auto;
+                margin-right: 5px;
+            }
+
+            input[type="submit"] {
+                background-color: #3498db;
+                color: white;
+                border: none;
+                padding: 10px 15px;
+                cursor: pointer;
+                width: auto;
+            }
+
+            input[type="submit"]:hover {
+                background-color: #2980b9;
+            }
+
+            /* Стили для списка ссылок */
+            ul, ol {
+                padding-left: 20px;
+                margin-bottom: 15px;
+            }
+
+            li {
+                margin-bottom: 8px;
+            }
+
+            a {
+                color: #3498db;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            /* Стили для областей картинки */
+            map area {
+                outline: none;
+            }
+
+            /* Media Query для планшетов и десктопов */
+            @media (min-width: 768px) {
+                .header {
+                    padding: 20px;
+                    gap: 20px;
+                }
+
+                .logo {
+                    height: 60px;
+                    width: 60px;
+                }
+
+                .header h1 {
+                    font-size: 1.5rem;
+                }
+
+                .nav {
+                    padding: 15px;
+                }
+
+                .nav ul {
+                    flex-direction: row;
+                    gap: 30px;
+                }
+
+                .nav a {
+                    padding: 0;
+                }
+
+                .container {
+                    max-width: 1200px;
+                    padding: 20px;
+                }
+
+                /* Возвращаем исходный порядок элементов */
+                #table-section {
+                    order: 2;
+                }
+                
+                #list-section {
+                    order: 1;
+                }
+                
+                #form-section {
+                    order: 3;
+                }
+
+                table {
+                    margin: 20px 0;
+                    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+                    display: table;
+                }
+
+                th, td {
+                    padding: 12px 15px;
+                }
+
+                .footer {
+                    padding: 20px;
+                }
+
+                form label {
+                    margin-bottom: 15px;
+                }
+
+                input, select, textarea {
+                    padding: 10px;
+                    margin-bottom: 20px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="header">
+            <div class="logo">
+                <img src="https://avatars.mds.yandex.net/i?id=009a38e2f9ba50dee051a2978ad342e3_l-5603739-images-thumbs&n=13" alt="Логотип">
+            </div>
+            <h1>Задание #2 по Web-интерфейсу</h1>
+        </header>
+        
+        <nav class="nav">
+            <ul>
+                <li><a href="#list">Список ссылок</a></li>
+                <li><a href="#table">Таблица</a></li>
+                <li><a href="#form">Форма для заполнения</a></li>
+            </ul>
+        </nav>
+        
+        <div class="container">
+            <h1>Задание по разработке Web UI</h1>
+            
+            <!-- Секция списка ссылок -->
+            <section id="list-section">
+                <h2 id="list">Список гиперссылок</h2>
+                
+                <ul>
+                    <li><a href="http://kubsu.ru/">Абсолютная гиперссылка на главную страницу сайта kubsu.ru</a></li>
+                    <li><a href="https://kubsu.ru/">Абсолютная гиперссылка на главную сайта kubsu.ru в протоколе https</a></li>
+                    <li><a href="https://www.kubsu.ru/index.php"><img src="https://navigator.storage.yandexcloud.net/institutions/2a1a1bb7-a4eb-4b52-8506-e2a0fc48c27b-увапиратоьлапнкеыуцй.webp" alt="Ссылка на kubsu.ru" style="width:100px;height:100px;"></a></li>
+                    <li><a href="page2.html">Сокращенная ссылка на внутреннюю страницу</a></li>
+                    <li><a href="/">Сокращенная ссылка на главную страницу</a></li>
+                    <li><a href="#fragment">Ссылка на фрагмент текущей страницы</a></li>
+                    <li><a href="https://example.com/page?param1=value1&param2=value2&param3=value3">Ссылка с тремя параметрами в URL</a></li>
+                    <li><a href="https://example.com/page?id=12345">Ссылка с параметром id в URL</a></li>
+                    <li><a href="page2.html">Относительная на страницу в текущем каталоге</a></li>
+                    <li><a href="about/about.html">Относительная на страницу в каталоге about</a></li>
+                    <li><a href="/p1/page1.html">Относительная на страницу в каталоге уровнем выше текущего</a></li>
+                    <li><a href="/p1/p2/page.html">Относительная на страницу в каталоге двумя уровнями выше</a></li>
+                    <li>Абзац текста с <a href="https://example.com">контекстной ссылкой</a></li>
+                    <li><a href="https://example.com#section">Ссылка на фрагмент страницы стороннего сайта</a></li>
+                    <li>
+                        <label>Ссылки из прямоугольных и круглых областей картинки</label><br>
+                        <img src="https://navigator.storage.yandexcloud.net/institutions/2a1a1bb7-a4eb-4b52-8506-e2a0fc48c27b-увапиратоьлапнкеыуцй.webp" alt="Прямоугольник" usemap="#rectmap" width="300">
+                        <map name="rectmap">
+                            <area shape="rect" coords="50,50,250,150" href="http://kubsu.ru/" alt="Прямоугольная область" target="_blank">
+                        </map>
+                        <img src="https://navigator.storage.yandexcloud.net/institutions/2a1a1bb7-a4eb-4b52-8506-e2a0fc48c27b-увапиратоьлапнкеыуцй.webp" alt="Круг" usemap="#circlemap" width="300">
+                        <map name="circlemap">
+                            <area shape="circle" coords="150,100,80" href="http://kubsu.ru/" alt="Круглая область" target="_blank">
+                        </map>
+                    </li>
+                    <li><a href="">Ссылка с пустым href</a></li>
+                    <li><a>Ссылка без href</a></li>
+                    <li><a href="https://example.com" rel="nofollow">Ссылка, по которой запрещен переход поисковикам</a></li>
+                    <li><a href="https://example.com" rel="noindex">Запрещенная для индексации поисковиками</a></li>
+                    <li>
+                        нумерованный список ссылок с подписями title
+                        <ol>
+                            <li><a href="https://example.com/1" title="Первая ссылка">красный</a></li>
+                            <li><a href="https://example.com/2" title="Вторая ссылка">оранжевый</a></li>
+                            <li><a href="https://example.com/3" title="Третья ссылка">желтый</a></li>
+                        </ol>
+                    </li>
+                    <li><a href="ftp://user:password@ftp.example.com/file.txt">Ссылка на файл на сервере FTP с авторизацией</a></li>
+                </ul>
+            </section>
+            
+            <!-- Секция таблицы -->
+            <section id="table-section">
+                <h2 id="table">Таблица</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Колонка 1</th>
+                            <th>Колонка 2</th>
+                            <th>Колонка 3</th>
+                            <th>Колонка 4</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="2">Ячейка 1+2</td>
+                            <td>Ячейка 3</td>
+                            <td>Ячейка 4</td>
+                        </tr>
+                        <tr>
+                            <td>Ячейка 5</td>
+                            <td>Ячейка 6</td>
+                            <td>Ячейка 7</td>
+                            <td>Ячейка 8</td>
+                        </tr>
+                        <tr>
+                            <td>Ячейка 9</td>
+                            <td>Ячейка 10</td>
+                            <td>Ячейка 11</td>
+                            <td>Ячейка 12</td>
+                        </tr>
+                        <tr>
+                            <td>Ячейка 13</td>
+                            <td>Ячейка 14</td>
+                            <td>Ячейка 15</td>
+                            <td>Ячейка 16</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">Ячейка 17 + 21</td>
+                            <td>Ячейка 18</td>
+                            <td>Ячейка 19</td>
+                            <td>Ячейка 20</td>
+                        </tr>
+                        <tr>
+                            <td>Ячейка 22</td>
+                            <td>Ячейка 23</td>
+                            <td>Ячейка 24</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <!-- Секция формы -->
+            <section id="form-section">
+                <h2 id="fragment">Фрагмент страницы</h2>
+                <p>Этот раздел является целевым для ссылки на фрагмент.</p>
+
+                <form action="/" method="POST">
+                    <label>
+                        ФИО:<br />
+                        <input name="field-name-1" value="Введите ваше ФИО" />
+                    </label>
+                    
+                    <label>
+                        Email:<br />
+                        <input name="field-email" type="email" placeholder="Введите вашу почту" />
+                    </label>
+                    
+                    <label>
+                        Дата рождения:<br />
+                        <input name="field-date" value="2019-08-13" type="date" />
+                    </label>
+                    
+                    <label>Пол:</label>
+                    <label><input type="radio" checked="checked" name="radio-group-1" value="Значение1" /> Мужской</label>
+                    <label><input type="radio" name="radio-group-1" value="Значение2" /> Женский</label>
+                    
+                    <label>
+                        Любимый язык программирования:<br />
+                        <select name="field-name-3">
+                            <option value="Pascal" selected="selected">Pascal</option>
+                            <option value="C">C</option>
+                            <option value="C++">C++</option>
+                            <option value="JavaScript">JavaScript</option>
+                            <option value="PHP">PHP</option>
+                            <option value="Python">Python</option>
+                            <option value="Java">Java</option>
+                            <option value="Haskel">Haskel</option>
+                            <option value="Clojure">Clojure</option>
+                            <option value="Prolog">Prolog</option>
+                            <option value="Scala">Scala</option>
+                        </select>
+                    </label>
+                    
+                    <label>
+                        Биография:<br />
+                        <textarea name="field-name-2">Биография</textarea>
+                    </label>
+                    
+                    <label>
+                        <input type="checkbox" checked="checked" name="check-1" />
+                        Подпись чекбокса ставим справа
+                    </label>
+                    
+                    <input type="submit" value="Сохранить" />
+                </form>
+            </section>
+        </div>
+        
+        <div class="footer">
+            <p>(с) Довженко Александр</p>
+        </div>
+    </body>
+</html>
